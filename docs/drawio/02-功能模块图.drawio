@@ -1,0 +1,108 @@
+<mxfile host="app.diagrams.net" modified="2026-03-20T10:00:00.000Z" agent="Mozilla/5.0" version="21.0.0" type="device">
+  <diagram id="function-modules" name="功能模块图">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="800" pageHeight="600" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- C 端标题 -->
+        <mxCell id="100" value="C 端用户系统" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="50" y="30" width="700" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- C 端模块 -->
+        <mxCell id="101" value="登录注册" style="rounded=10;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="70" y="75" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="102" value="健康档案" style="rounded=10;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="220" y="75" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="103" value="体征管理" style="rounded=10;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="370" y="75" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="104" value="AI 咨询" style="rounded=10;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="520" y="75" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="105" value="知识库" style="rounded=10;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="670" y="75" width="130" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- B 端标题 -->
+        <mxCell id="200" value="B 端管理系统" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="50" y="165" width="700" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- B 端模块 -->
+        <mxCell id="201" value="数据概览" style="rounded=10;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="70" y="210" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="202" value="统计报表" style="rounded=10;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="220" y="210" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="203" value="用户管理" style="rounded=10;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="370" y="210" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="204" value="体征汇总" style="rounded=10;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="520" y="210" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="205" value="知识库管理" style="rounded=10;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="670" y="210" width="130" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- 核心服务 -->
+        <mxCell id="300" value="核心服务" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="50" y="300" width="700" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="301" value="Spring Boot 后端" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="70" y="345" width="180" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="302" value="MySQL 数据库" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="280" y="345" width="180" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="303" value="Agent 服务" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=center;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="490" y="345" width="180" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- 连接线 -->
+        <mxCell id="401" value="" style="endArrow=classic;html=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="135" y="125" as="sourcePoint"/>
+            <mxPoint x="135" y="145" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="402" value="" style="endArrow=classic;html=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="135" y="260" as="sourcePoint"/>
+            <mxPoint x="135" y="280" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="403" value="" style="endArrow=classic;html=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="315" y="125" as="sourcePoint"/>
+            <mxPoint x="315" y="145" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="404" value="" style="endArrow=classic;html=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="315" y="260" as="sourcePoint"/>
+            <mxPoint x="315" y="280" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="405" value="" style="endArrow=classic;html=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="585" y="125" as="sourcePoint"/>
+            <mxPoint x="585" y="145" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="406" value="" style="endArrow=classic;html=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="585" y="260" as="sourcePoint"/>
+            <mxPoint x="585" y="280" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

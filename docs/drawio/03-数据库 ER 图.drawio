@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net" modified="2026-03-20T10:00:00.000Z" agent="Mozilla/5.0" version="21.0.0" type="device">
+  <diagram id="er-diagram" name="数据库 ER 图">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="650" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- user 表 -->
+        <mxCell id="100" value="user 用户表" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;swimlaneFillColor=#ffffff;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="50" y="80" width="180" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="101" value="id (PK)&#10;username&#10;password&#10;email&#10;phone&#10;role&#10;createTime&#10;updateTime" style="text;html=1;strokeColor=#6c8ebf;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;whiteSpace=wrap;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;" vertex="1" parent="100">
+          <mxGeometry y="26" width="180" height="114" as="geometry"/>
+        </mxCell>
+
+        <!-- health_profile 表 -->
+        <mxCell id="200" value="health_profile 健康档案表" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;swimlaneFillColor=#ffffff;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="350" y="60" width="200" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="201" value="id (PK)&#10;userId (FK)&#10;name&#10;gender&#10;age&#10;birthday&#10;phone&#10;email&#10;pastHistory&#10;familyHistory&#10;geneticRisk&#10;createTime" style="text;html=1;strokeColor=#82b366;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;whiteSpace=wrap;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;" vertex="1" parent="200">
+          <mxGeometry y="26" width="200" height="154" as="geometry"/>
+        </mxCell>
+
+        <!-- vital_signs 表 -->
+        <mxCell id="300" value="vital_signs 体征记录表" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;swimlaneFillColor=#ffffff;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="650" y="80" width="200" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="301" value="id (PK)&#10;userId (FK)&#10;recordDate&#10;category&#10;heartRate&#10;systolicPressure&#10;diastolicPressure&#10;bloodSugar&#10;weight&#10;sleepHours&#10;createTime" style="text;html=1;strokeColor=#d79b00;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;whiteSpace=wrap;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;" vertex="1" parent="300">
+          <mxGeometry y="26" width="200" height="134" as="geometry"/>
+        </mxCell>
+
+        <!-- knowledge_base 表 -->
+        <mxCell id="400" value="knowledge_base 知识库表" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;swimlaneFillColor=#ffffff;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="350" y="350" width="200" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="401" value="id (PK)&#10;diseaseName&#10;category&#10;symptoms&#10;causes&#10;treatment&#10;prevention&#10;dietAdvice&#10;createTime" style="text;html=1;strokeColor=#666666;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;whiteSpace=wrap;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;" vertex="1" parent="400">
+          <mxGeometry y="26" width="200" height="114" as="geometry"/>
+        </mxCell>
+
+        <!-- 关系线 user -> health_profile (1:1) -->
+        <mxCell id="500" value="1:1" style="endArrow=classic;startArrow=none;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;fontSize=10;" edge="1" parent="1" source="100" target="200">
+          <mxGeometry width="50" height="50" relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 关系线 health_profile -> vital_signs (1:N) -->
+        <mxCell id="501" value="1:N" style="endArrow=classic;startArrow=none;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;fontSize=10;" edge="1" parent="1" source="200" target="300">
+          <mxGeometry width="50" height="50" relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 关系线 health_profile - knowledge_base (虚线) -->
+        <mxCell id="502" value="" style="endArrow=none;dashed=1;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;edgeStyle=orthogonalEdgeStyle;fontSize=10;" edge="1" parent="1" source="200" target="400">
+          <mxGeometry width="50" height="50" relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

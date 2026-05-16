@@ -1,0 +1,405 @@
+<template>
+  <div class="m-vitals">
+    <div class="tab-row">
+      <div v-for="t in tabs" :key="t.key" class="tab-btn" :class="{ active: activeTab === t.key }" @click="switchTab(t.key)">
+        <component :is="t.icon" :size="20" :stroke-width="2" />
+        <span>{{ t.label }}</span>
+      </div>
+    </div>
+
+    <div class="entry-card">
+      <div class="entry-title">{{ currentTab.label }}录入</div>
+
+      <!-- 基础体征 -->
+      <template v-if="activeTab === 'basic'">
+        <div class="field-row">
+          <div class="field-block">
+            <div class="field-label">心率 <span class="unit">次/分</span></div>
+            <el-input-number v-model="form.heartRate" :min="30" :max="200" controls-position="right" style="width:100%" />
+            <div class="field-hint" :class="form.heartRate && (form.heartRate < 60 || form.heartRate > 100) ? 'warn' : 'ok'">
+              {{ form.heartRate ? (form.heartRate < 60 || form.heartRate > 100 ? '⚠️ 异常' : '✓ 正常') : '正常 60-100' }}
+            </div>
+          </div>
+          <div class="field-block">
+            <div class="field-label">体重 <span class="unit">kg</span></div>
+            <el-input-number v-model="form.weight" :precision="1" :min="0" controls-position="right" style="width:100%" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-block">
+            <div class="field-label">收缩压 <span class="unit">mmHg</span></div>
+            <el-input-number v-model="form.systolicPressure" :min="60" :max="250" controls-position="right" style="width:100%" />
+            <div class="field-hint" :class="form.systolicPressure >= 140 ? 'warn' : 'ok'">
+              {{ form.systolicPressure ? (form.systolicPressure >= 140 ? '⚠️ 偏高' : '✓ 正常') : '正常 < 140' }}
+            </div>
+          </div>
+          <div class="field-block">
+            <div class="field-label">舒张压 <span class="unit">mmHg</span></div>
+            <el-input-number v-model="form.diastolicPressure" :min="40" :max="150" controls-position="right" style="width:100%" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-block">
+            <div class="field-label">血糖 <span class="unit">mmol/L</span></div>
+            <el-input-number v-model="form.bloodSugar" :precision="1" :min="0" controls-position="right" style="width:100%" />
+            <div class="field-hint" :class="form.bloodSugar > 6.1 ? 'warn' : 'ok'">
+              {{ form.bloodSugar ? (form.bloodSugar > 6.1 ? '⚠️ 偏高' : '✓ 正常') : '正常 ≤ 6.1' }}
+            </div>
+          </div>
+          <div class="field-block">
+            <div class="field-label">体温 <span class="unit">℃</span></div>
+            <el-input-number v-model="form.temperature" :precision="1" :min="35" :max="42" controls-position="right" style="width:100%" />
+          </div>
+        </div>
+      </template>
+
+      <!-- 睡眠 -->
+      <template v-if="activeTab === 'sleep'">
+        <div class="sleep-duration">
+          <div class="field-label">睡眠时长</div>
+          <div class="duration-display">{{ form.sleepHours || 0 }}<span class="unit-lg"> 小时</span></div>
+          <el-slider v-model="form.sleepHours" :min="0" :max="12" :step="0.5" show-stops style="margin:8px 4px 28px" />
+        </div>
+        <div class="field-label">睡眠质量</div>
+        <div class="quality-row">
+          <span v-for="q in 5" :key="q" class="quality-star" :class="{ active: form.sleepQuality >= q }" @click="form.sleepQuality = q">★</span>
+        </div>
+        <div class="quality-label">{{ sleepQualityLabel }}</div>
+        <div class="field-row" style="margin-top:16px">
+          <div class="field-block">
+            <div class="field-label">夜醒次数</div>
+            <div class="stepper-row">
+              <el-button circle size="small" @click="form.wakeCount = Math.max(0, (form.wakeCount||0) - 1)">-</el-button>
+              <span class="stepper-val">{{ form.wakeCount || 0 }}</span>
+              <el-button circle size="small" @click="form.wakeCount = (form.wakeCount||0) + 1">+</el-button>
+            </div>
+          </div>
+          <div class="field-block">
+            <div class="field-label">进餐次数</div>
+            <div class="stepper-row">
+              <el-button circle size="small" @click="form.mealCount = Math.max(0, (form.mealCount||0) - 1)">-</el-button>
+              <span class="stepper-val">{{ form.mealCount || 0 }}</span>
+              <el-button circle size="small" @click="form.mealCount = (form.mealCount||0) + 1">+</el-button>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <!-- 饮食 -->
+      <template v-if="activeTab === 'diet'">
+        <div class="field-label">今日饮水量</div>
+        <div class="water-track">
+          <div v-for="n in 8" :key="n" class="water-cup" :class="{ filled: (form.waterIntake || 0) >= n * 0.25 }" @click="form.waterIntake = n * 0.25">💧</div>
+        </div>
+        <div class="water-label">{{ form.waterIntake || 0 }} L &nbsp;/&nbsp; 2L 目标</div>
+        <div class="field-row" style="margin-top:16px">
+          <div class="field-block">
+            <div class="field-label">热量 <span class="unit">kcal</span></div>
+            <el-input-number v-model="form.calories" :min="0" controls-position="right" style="width:100%" />
+          </div>
+          <div class="field-block">
+            <div class="field-label">进餐次数</div>
+            <div class="stepper-row">
+              <el-button circle size="small" @click="form.mealCount = Math.max(0, (form.mealCount||0) - 1)">-</el-button>
+              <span class="stepper-val">{{ form.mealCount || 0 }}</span>
+              <el-button circle size="small" @click="form.mealCount = (form.mealCount||0) + 1">+</el-button>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <!-- 运动 -->
+      <template v-if="activeTab === 'exercise'">
+        <div class="field-label">运动类型</div>
+        <div class="exercise-grid">
+          <div v-for="t in exerciseTypes" :key="t.name" class="exercise-btn"
+            :class="{ active: form.exerciseType === t.name }" @click="form.exerciseType = t.name">
+            <component :is="t.icon" :size="22" :stroke-width="2" />
+            <span>{{ t.name }}</span>
+          </div>
+        </div>
+        <div class="field-label" style="margin-top:16px">运动时长</div>
+        <div class="duration-display">{{ form.exerciseDuration || 0 }}<span class="unit-lg"> 分钟</span></div>
+        <el-slider v-model="form.exerciseDuration" :min="0" :max="120" :step="5" show-stops style="margin:8px 4px 28px" />
+        <div class="field-label">运动强度</div>
+        <div class="intensity-row">
+          <div v-for="i in intensities" :key="i.val" class="intensity-btn"
+            :class="{ active: form.exerciseIntensity === i.val }" @click="form.exerciseIntensity = i.val">
+            {{ i.label }}
+          </div>
+        </div>
+      </template>
+
+      <div class="field-label" style="margin-top:16px">备注</div>
+      <el-input v-model="form.notes" type="textarea" :rows="2" placeholder="可选备注..." />
+
+      <el-button type="primary" class="save-btn" @click="save" :loading="saving">保存记录</el-button>
+    </div>
+
+    <div class="section-label">最近记录</div>
+    <div class="records-list">
+      <div v-if="loading" class="empty-records"><el-icon class="spin"><Loading /></el-icon> 加载中...</div>
+      <div v-else-if="records.length === 0" class="empty-records">暂无记录</div>
+      <div
+        v-for="r in records.slice(0, 8)" :key="r.id"
+        class="record-item"
+        :class="{ 'is-deleting': deletingId === r.id }"
+        @touchstart="onTouchStart(r.id)"
+        @touchend="onTouchEnd"
+        @touchmove="onTouchEnd"
+      >
+        <div class="record-left">
+          <div class="record-date">{{ r.recordDate }}</div>
+          <div class="record-vals">
+            <template v-if="activeTab === 'basic'">
+              <span v-if="r.heartRate" :class="r.heartRate < 60 || r.heartRate > 100 ? 'val-warn' : 'val-ok'">心率 {{ r.heartRate }}</span>
+              <span v-if="r.systolicPressure" :class="r.systolicPressure >= 140 ? 'val-warn' : 'val-ok'">血压 {{ r.systolicPressure }}/{{ r.diastolicPressure }}</span>
+              <span v-if="r.bloodSugar" :class="r.bloodSugar > 6.1 ? 'val-warn' : 'val-ok'">血糖 {{ r.bloodSugar }}</span>
+              <span v-if="r.weight" class="val-ok">{{ r.weight }}kg</span>
+            </template>
+            <template v-if="activeTab === 'sleep'">
+              <span class="val-ok">{{ r.sleepHours }}h</span>
+              <span class="val-ok">{{ '★'.repeat(r.sleepQuality || 0) }}</span>
+              <span v-if="r.wakeCount" class="val-muted">醒{{ r.wakeCount }}次</span>
+            </template>
+            <template v-if="activeTab === 'diet'">
+              <span v-if="r.calories" class="val-ok">{{ r.calories }} kcal</span>
+              <span v-if="r.waterIntake" class="val-ok">饮水 {{ r.waterIntake }}L</span>
+              <span v-if="r.mealCount" class="val-muted">{{ r.mealCount }}餐</span>
+            </template>
+            <template v-if="activeTab === 'exercise'">
+              <span v-if="r.exerciseType" class="val-ok">{{ r.exerciseType }}</span>
+              <span v-if="r.exerciseDuration" class="val-ok">{{ r.exerciseDuration }}min</span>
+              <span v-if="r.exerciseIntensity" class="val-muted">{{ r.exerciseIntensity }}</span>
+            </template>
+          </div>
+        </div>
+        <div v-if="r.notes" class="record-note">{{ r.notes }}</div>
+        <el-button
+          type="danger" size="small" plain class="delete-btn"
+          :loading="deletingId === r.id"
+          @click.stop="deleteRecord(r)"
+        >删除</el-button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref, computed, watch, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { Loading } from '@element-plus/icons-vue'
+import { Heart, Moon, Utensils, Activity, PersonStanding, Bike, Waves, Dumbbell, Sparkles, CircleDot } from 'lucide-vue-next'
+import { vitalSignsAPI } from '../api/index.js'
+
+const route = useRoute()
+const userId = Number(localStorage.getItem('userId')) || 1
+
+const tabs = [
+  { key: 'basic', label: '体征', icon: Heart },
+  { key: 'sleep', label: '睡眠', icon: Moon },
+  { key: 'diet', label: '饮食', icon: Utensils },
+  { key: 'exercise', label: '运动', icon: Activity },
+]
+
+const activeTab = ref(route.query.tab || 'basic')
+const currentTab = computed(() => tabs.find(t => t.key === activeTab.value))
+const records = ref([])
+const saving = ref(false)
+const loading = ref(false)
+
+const newForm = () => ({ recordDate: new Date().toISOString().slice(0, 10) })
+const form = ref(newForm())
+
+const exerciseTypes = [
+  { name: '慢跑', icon: PersonStanding }, { name: '快走', icon: PersonStanding }, { name: '游泳', icon: Waves },
+  { name: '骑行', icon: Bike }, { name: '力量', icon: Dumbbell }, { name: '瑜伽', icon: Sparkles },
+  { name: '篮球', icon: CircleDot }, { name: '其他', icon: Activity },
+]
+const intensities = [
+  { val: '低强度', label: '低' }, { val: '中等', label: '中' }, { val: '高强度', label: '高' }
+]
+
+const sleepQualityLabel = computed(() => {
+  const labels = ['', '很差', '较差', '一般', '较好', '很好']
+  return labels[form.value.sleepQuality || 0] || '点击评分'
+})
+
+function switchTab(key) {
+  activeTab.value = key
+  form.value = newForm()
+}
+
+watch(activeTab, () => loadRecords())
+onMounted(() => loadRecords())
+
+async function loadRecords() {
+  loading.value = true
+  try {
+    const res = await vitalSignsAPI.getVitalSigns(userId, { category: activeTab.value })
+    records.value = res.data || []
+  } catch {
+    records.value = []
+  } finally {
+    loading.value = false
+  }
+}
+
+async function save() {
+  // 表单校验
+  if (activeTab.value === 'basic') {
+    if (!form.value.heartRate) return ElMessage.warning('请输入心率')
+    if (!form.value.systolicPressure) return ElMessage.warning('请输入收缩压')
+    if (!form.value.diastolicPressure) return ElMessage.warning('请输入舒张压')
+    if (!form.value.bloodSugar) return ElMessage.warning('请输入血糖')
+    if (!form.value.weight) return ElMessage.warning('请输入体重')
+  }
+  if (activeTab.value === 'sleep') {
+    if (!form.value.sleepHours && form.value.sleepHours !== 0) return ElMessage.warning('请设置睡眠时长')
+    if (!form.value.sleepQuality) return ElMessage.warning('请评价睡眠质量')
+  }
+  if (activeTab.value === 'diet') {
+    if (!form.value.calories) return ElMessage.warning('请输入热量')
+    if (!form.value.waterIntake) return ElMessage.warning('请记录饮水量')
+  }
+  if (activeTab.value === 'exercise') {
+    if (!form.value.exerciseType) return ElMessage.warning('请选择运动类型')
+    if (!form.value.exerciseDuration) return ElMessage.warning('请设置运动时长')
+    if (!form.value.exerciseIntensity) return ElMessage.warning('请选择运动强度')
+  }
+  saving.value = true
+  try {
+    const payload = { ...form.value, userId, category: activeTab.value }
+    await vitalSignsAPI.addVitalSigns(payload)
+    ElMessage.success('记录已保存')
+    form.value = newForm()
+    await loadRecords()
+  } catch (e) {
+    ElMessage.error('保存失败，请检查网络')
+  } finally {
+    saving.value = false
+  }
+}
+
+const deletingId = ref(null)
+let longPressTimer = null
+
+function onTouchStart(id) {
+  longPressTimer = setTimeout(() => {
+    confirmDelete(id)
+  }, 600)
+}
+
+function onTouchEnd() {
+  clearTimeout(longPressTimer)
+}
+
+async function deleteRecord(r) {
+  confirmDelete(r.id)
+}
+
+async function confirmDelete(id) {
+  try {
+    await ElMessageBox.confirm('确认删除这条记录？', '提示', { type: 'warning', confirmButtonText: '删除', cancelButtonText: '取消' })
+  } catch {
+    return // 用户取消
+  }
+  deletingId.value = id
+  try {
+    await vitalSignsAPI.deleteVitalSigns(id)
+    ElMessage.success('已删除')
+    await loadRecords()
+  } catch (e) {
+    ElMessage.error('删除失败：' + (e?.response?.data || e?.message || '请检查网络'))
+  } finally {
+    deletingId.value = null
+  }
+}
+</script>
+
+<style scoped>
+.m-vitals { display: flex; flex-direction: column; gap: 16px; }
+
+.tab-row { display: flex; gap: 8px; }
+.tab-btn {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 10px 4px; border-radius: 14px; cursor: pointer; font-size: 12px;
+  background: var(--bg-surface); border: 1.5px solid var(--border-color);
+  color: var(--text-muted); transition: all 0.15s; -webkit-tap-highlight-color: transparent;
+}
+.tab-btn.active { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.tab-btn span:first-child { line-height: 1; }
+
+.entry-card {
+  background: var(--bg-surface); border: 1px solid var(--border-color);
+  border-radius: 18px; padding: 18px; box-shadow: var(--shadow);
+}
+.entry-title { font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 16px; }
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.field-block { display: flex; flex-direction: column; gap: 6px; }
+.field-label { font-size: 12px; color: var(--text-secondary); font-weight: 600; margin-bottom: 2px; }
+.unit { font-weight: 400; color: var(--text-muted); font-size: 11px; }
+.field-hint { font-size: 11px; margin-top: 2px; }
+.field-hint.warn { color: #f87171; }
+.field-hint.ok { color: #34d399; }
+
+/* 睡眠 */
+.sleep-duration { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.duration-display { font-size: 40px; font-weight: 800; color: var(--accent); text-align: center; line-height: 1.1; }
+.unit-lg { font-size: 16px; font-weight: 400; color: var(--text-muted); }
+.quality-row { display: flex; gap: 10px; margin-top: 8px; justify-content: center; }
+.quality-star { font-size: 32px; color: var(--border-color); cursor: pointer; transition: color 0.1s, transform 0.1s; }
+.quality-star.active { color: #f59e0b; transform: scale(1.1); }
+.quality-label { font-size: 13px; color: var(--text-muted); margin-top: 6px; text-align: center; }
+.stepper-row { display: flex; align-items: center; gap: 10px; justify-content: center; margin-top: 4px; }
+.stepper-val { font-size: 24px; font-weight: 700; color: var(--text-primary); min-width: 36px; text-align: center; }
+
+/* 饮食 */
+.water-track { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.water-cup { font-size: 26px; cursor: pointer; opacity: 0.25; transition: opacity 0.15s, transform 0.1s; }
+.water-cup.filled { opacity: 1; }
+.water-cup:active { transform: scale(1.2); }
+.water-label { font-size: 13px; color: var(--text-muted); margin-top: 6px; }
+
+/* 运动 */
+.exercise-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+.exercise-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 10px 4px; border-radius: 12px; cursor: pointer; font-size: 11px;
+  background: var(--bg-surface-2); border: 1.5px solid var(--border-color);
+  color: var(--text-secondary); transition: all 0.15s; -webkit-tap-highlight-color: transparent;
+}
+.exercise-btn span:first-child { font-size: 22px; }
+.exercise-btn.active { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--bg-surface)); }
+.intensity-row { display: flex; gap: 10px; margin-top: 8px; }
+.intensity-btn {
+  flex: 1; text-align: center; padding: 10px; border-radius: 12px; cursor: pointer;
+  font-size: 14px; font-weight: 600; border: 1.5px solid var(--border-color);
+  background: var(--bg-surface-2); color: var(--text-secondary); transition: all 0.15s;
+}
+.intensity-btn.active { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--bg-surface)); }
+
+.save-btn { width: 100%; margin-top: 20px; height: 46px; font-size: 15px; border-radius: 14px !important; font-weight: 600; }
+
+.section-label { font-size: 13px; font-weight: 600; color: var(--text-secondary); padding: 0 2px; }
+.records-list { display: flex; flex-direction: column; gap: 8px; padding-bottom: 8px; }
+.empty-records { text-align: center; color: var(--text-muted); font-size: 13px; padding: 24px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.record-item {
+  background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 14px;
+  padding: 12px 14px; transition: border-color 0.2s;
+}
+.record-item.is-deleting { border-color: #f87171; opacity: 0.6; }
+.record-left { display: flex; justify-content: space-between; align-items: center; }
+.record-date { font-size: 12px; color: var(--text-muted); flex-shrink: 0; }
+.record-vals { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.val-ok { font-size: 12px; color: #34d399; font-weight: 600; }
+.val-warn { font-size: 12px; color: #f87171; font-weight: 600; }
+.val-muted { font-size: 12px; color: var(--text-muted); }
+.record-note { font-size: 11px; color: var(--text-muted); margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border-color); }
+.delete-btn { margin-top: 8px; width: 100%; border-radius: 10px !important; font-size: 12px; height: 32px; }
+</style>

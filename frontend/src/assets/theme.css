@@ -1,0 +1,274 @@
+/* ===== CSS 变量：日间 ===== */
+:root {
+  --bg-base: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f8f9fa;
+  --bg-sidebar: #ffffff;
+  --bg-header: #ffffff;
+  --border-color: #efefef;
+  --text-primary: #262626;
+  --text-secondary: #737373;
+  --text-muted: #a3a3a3;
+  --accent: #00C896;
+  --accent-hover: #00B386;
+  --menu-active-bg: #f0fdf4;
+  --menu-hover-bg: #f5f5f5;
+  --shadow: 0 1px 2px rgba(0,0,0,0.04);
+
+  /* Category colors */
+  --category-basic: #3b82f6;
+  --category-basic-light: #dbeafe;
+  --category-sleep: #8b5cf6;
+  --category-sleep-light: #ede9fe;
+  --category-diet: #f59e0b;
+  --category-diet-light: #fef3c7;
+  --category-exercise: #10b981;
+  --category-exercise-light: #d1fae5;
+
+  /* Reset Element Plus vars to light values */
+  --el-bg-color: #ffffff;
+  --el-bg-color-overlay: #ffffff;
+  --el-bg-color-page: #f0f4f8;
+  --el-fill-color-blank: #ffffff;
+  --el-fill-color: #f8fafc;
+  --el-fill-color-light: #f8fafc;
+  --el-fill-color-lighter: #f8fafc;
+  --el-border-color: #e2e8f0;
+  --el-border-color-light: #e2e8f0;
+  --el-border-color-lighter: #e2e8f0;
+  --el-text-color-primary: #1e293b;
+  --el-text-color-regular: #64748b;
+  --el-text-color-secondary: #94a3b8;
+  --el-text-color-placeholder: #94a3b8;
+  --el-card-bg-color: #ffffff;
+}
+
+/* ===== CSS 变量：夜间 ===== */
+html.dark {
+  --bg-base: #000000;
+  --bg-surface: #121212;
+  --bg-surface-2: #1a1a1a;
+  --bg-sidebar: #121212;
+  --bg-header: #121212;
+  --border-color: #2a2a2a;
+  --text-primary: #fafafa;
+  --text-secondary: #a3a3a3;
+  --text-muted: #737373;
+  --accent: #4ECDC4;
+  --accent-hover: #5DD9D0;
+  --menu-active-bg: #1a3a3a;
+  --menu-hover-bg: #1a1a1a;
+  --shadow: 0 2px 4px rgba(0,0,0,0.5);
+
+  /* Category colors - darker variants */
+  --category-basic: #60a5fa;
+  --category-basic-light: #1e3a8a;
+  --category-sleep: #a78bfa;
+  --category-sleep-light: #4c1d95;
+  --category-diet: #fbbf24;
+  --category-diet-light: #78350f;
+  --category-exercise: #34d399;
+  --category-exercise-light: #064e3b;
+
+  /* Element Plus dark vars */
+  --el-bg-color: #161b22;
+  --el-bg-color-overlay: #1c2128;
+  --el-bg-color-page: #0d1117;
+  --el-fill-color-blank: #161b22;
+  --el-fill-color: #21262d;
+  --el-fill-color-light: #21262d;
+  --el-fill-color-lighter: #161b22;
+  --el-border-color: #30363d;
+  --el-border-color-light: #30363d;
+  --el-border-color-lighter: #30363d;
+  --el-text-color-primary: #e6edf3;
+  --el-text-color-regular: #8b949e;
+  --el-text-color-secondary: #6e7681;
+  --el-text-color-placeholder: #6e7681;
+  --el-card-bg-color: #161b22;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  transition: background 0.25s, color 0.25s;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.el-card {
+  background: var(--el-card-bg-color) !important;
+  border-color: var(--el-border-color) !important;
+}
+.el-card__header {
+  border-color: var(--el-border-color) !important;
+}
+
+/* Light mode: force white inputs */
+html:not(.dark) .el-input__wrapper {
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 1px #dde1e7 inset !important;
+  border: none !important;
+}
+html:not(.dark) .el-input__inner {
+  color: #1e293b !important;
+}
+html:not(.dark) .el-textarea__inner {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  box-shadow: 0 0 0 1px #e2e8f0 inset !important;
+  border-color: #e2e8f0 !important;
+}
+html:not(.dark) .el-input-number .el-input__wrapper {
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 1px #e2e8f0 inset !important;
+}
+html:not(.dark) .el-select .el-input__wrapper {
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 1px #e2e8f0 inset !important;
+}
+html:not(.dark) .el-card {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+html:not(.dark) .el-card__body {
+  background-color: #ffffff !important;
+}
+html:not(.dark) .el-card__header {
+  background-color: #ffffff !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+html:not(.dark) .el-input-number__decrease,
+html:not(.dark) .el-input-number__increase {
+  background-color: #f8fafc !important;
+  border-color: #dde1e7 !important;
+  color: #64748b !important;
+}
+/* Hide all scrollbars */
+::-webkit-scrollbar { display: none; }
+* { scrollbar-width: none; -ms-overflow-style: none; }
+
+/* ===== 表格卡片风格 ===== */
+.el-table {
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--shadow) !important;
+  background: var(--bg-surface) !important;
+  width: 100% !important;
+}
+.el-table th.el-table__cell {
+  background: var(--bg-surface-2) !important;
+  color: var(--text-secondary) !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  border-bottom: 2px solid var(--border-color) !important;
+  white-space: nowrap !important;
+  padding: 14px 12px !important;
+}
+.el-table td.el-table__cell {
+  background: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  padding: 14px 12px !important;
+  font-size: 13.5px !important;
+  word-break: break-word !important;
+  white-space: normal !important;
+  line-height: 1.5 !important;
+}
+.el-table tr:last-child td.el-table__cell {
+  border-bottom: none !important;
+}
+.el-table__body tr:hover > td.el-table__cell {
+  background: var(--menu-hover-bg) !important;
+}
+.el-table::before,
+.el-table__inner-wrapper::before {
+  display: none !important;
+}
+.el-table__fixed-right::before,
+.el-table__fixed::before {
+  display: none !important;
+}
+
+/* 表格单元格内容截断 */
+.el-table .cell {
+  word-break: break-word !important;
+  white-space: normal !important;
+  line-height: 1.5 !important;
+}
+/* 日间模式修复黑色背景 */
+html:not(.dark) .el-table,
+html:not(.dark) .el-table th.el-table__cell,
+html:not(.dark) .el-table td.el-table__cell,
+html:not(.dark) .el-table__inner-wrapper,
+html:not(.dark) .el-table__body-wrapper,
+html:not(.dark) .el-table__header-wrapper,
+html:not(.dark) .el-table__footer-wrapper {
+  background-color: #ffffff !important;
+}
+html:not(.dark) .el-table th.el-table__cell {
+  background-color: #f8fafc !important;
+}
+html:not(.dark) .el-table__body tr:hover > td.el-table__cell {
+  background-color: #f1f5f9 !important;
+}
+html.dark .el-table,
+html.dark .el-table th.el-table__cell,
+html.dark .el-table td.el-table__cell,
+html.dark .el-table__inner-wrapper,
+html.dark .el-table__body-wrapper,
+html.dark .el-table__header-wrapper,
+html.dark .el-table__footer-wrapper {
+  background-color: var(--bg-surface) !important;
+}
+html.dark .el-table th.el-table__cell {
+  background-color: var(--bg-surface-2) !important;
+  color: var(--text-secondary) !important;
+}
+html.dark .el-table td.el-table__cell {
+  color: var(--text-primary) !important;
+  border-bottom-color: var(--border-color) !important;
+}
+html.dark .el-table__body tr:hover > td.el-table__cell {
+  background: var(--bg-surface-2) !important;
+}
+
+/* Ant Design Table 黑夜模式 */
+html.dark .ant-table {
+  background: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+}
+html.dark .ant-table-thead > tr > th {
+  background: var(--bg-surface-2) !important;
+  color: var(--text-secondary) !important;
+  border-bottom-color: var(--border-color) !important;
+}
+html.dark .ant-table-tbody > tr > td {
+  background: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border-bottom-color: var(--border-color) !important;
+}
+html.dark .ant-table-tbody > tr:hover > td {
+  background: var(--bg-surface-2) !important;
+}
+html.dark .ant-table-wrapper {
+  background: transparent !important;
+}
+html.dark .ant-pagination-item {
+  background: var(--bg-surface-2) !important;
+  border-color: var(--border-color) !important;
+}
+html.dark .ant-pagination-item a {
+  color: var(--text-primary) !important;
+}
+html.dark .ant-pagination-item-active {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+html.dark .ant-pagination-item-active a {
+  color: white !important;
+}

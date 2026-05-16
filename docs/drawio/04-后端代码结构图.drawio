@@ -1,0 +1,98 @@
+<mxfile host="app.diagrams.net" modified="2026-03-20T10:00:00.000Z" agent="Mozilla/5.0" version="21.0.0" type="device">
+  <diagram id="backend-structure" name="后端代码结构图">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="700" pageHeight="800" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 标题 -->
+        <mxCell id="100" value="后端代码结构 (Spring Boot)" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="20" width="600" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- Controller 层 -->
+        <mxCell id="101" value="Controller 层 (6 个)" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=1;marginBottom=0;swimlaneFillColor=#ffffff;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="50" y="60" width="600" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="102" value="AuthController | HealthProfileController | VitalSignsController&#10;KnowledgeBaseController | AgentController | AdminController" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacingLeft=4;spacingRight=4;whiteSpace=wrap;overflow=hidden;rotatable=0;fontSize=10;" vertex="1" parent="101">
+          <mxGeometry y="26" width="600" height="64" as="geometry"/>
+        </mxCell>
+
+        <!-- 箭头 -->
+        <mxCell id="110" value="" style="endArrow=classic;html=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="350" y="150" as="sourcePoint"/>
+            <mxPoint x="350" y="180" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Service 层 -->
+        <mxCell id="201" value="Service 层 (5 个)" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=1;marginBottom=0;swimlaneFillColor=#ffffff;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="50" y="180" width="600" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="202" value="UserService | HealthProfileService | VitalSignsService&#10;KnowledgeBaseService | HealthAgentService" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacingLeft=4;spacingRight=4;whiteSpace=wrap;overflow=hidden;rotatable=0;fontSize=10;" vertex="1" parent="201">
+          <mxGeometry y="26" width="600" height="44" as="geometry"/>
+        </mxCell>
+
+        <!-- 箭头 -->
+        <mxCell id="210" value="" style="endArrow=classic;html=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="350" y="250" as="sourcePoint"/>
+            <mxPoint x="350" y="280" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Mapper 层 -->
+        <mxCell id="301" value="Mapper 层 (4 个)" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=1;marginBottom=0;swimlaneFillColor=#ffffff;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="50" y="280" width="600" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="302" value="UserMapper | HealthProfileMapper | VitalSignsMapper | KnowledgeBaseMapper" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacingLeft=4;spacingRight=4;whiteSpace=wrap;overflow=hidden;rotatable=0;fontSize=10;" vertex="1" parent="301">
+          <mxGeometry y="26" width="600" height="34" as="geometry"/>
+        </mxCell>
+
+        <!-- 箭头 -->
+        <mxCell id="310" value="" style="endArrow=classic;html=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="350" y="340" as="sourcePoint"/>
+            <mxPoint x="350" y="370" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Entity 层 -->
+        <mxCell id="401" value="Entity 层 (4 个)" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=1;marginBottom=0;swimlaneFillColor=#ffffff;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="50" y="370" width="600" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="402" value="User | HealthProfile | VitalSigns | KnowledgeBase" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacingLeft=4;spacingRight=4;whiteSpace=wrap;overflow=hidden;rotatable=0;fontSize=10;" vertex="1" parent="401">
+          <mxGeometry y="26" width="600" height="34" as="geometry"/>
+        </mxCell>
+
+        <!-- 箭头 -->
+        <mxCell id="410" value="" style="endArrow=classic;html=1;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="350" y="430" as="sourcePoint"/>
+            <mxPoint x="350" y="460" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 数据库 -->
+        <mxCell id="501" value="数据库 (MySQL 8.0)" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="275" y="460" width="150" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- API 接口统计 -->
+        <mxCell id="600" value="API 接口统计" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="570" width="600" height="25" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="601" value="认证 (3 个) | 健康档案 (2 个) | 体征数据 (3 个) | 知识库 (5 个) | Agent(4 个) | 管理端 (6 个)" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;align=center;fillColor=#f8f8f8;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="50" y="600" width="600" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="602" value="总计：23 个 API 接口" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="50" y="650" width="600" height="20" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
